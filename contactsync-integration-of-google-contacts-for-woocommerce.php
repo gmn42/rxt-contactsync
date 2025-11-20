@@ -650,6 +650,12 @@ if (!function_exists('contactsync_create_google_contact_on_order_completion')) {
     {
         // Get order details
         $order = wc_get_order($order_id);
+
+        // Ensure order is valid and is an instance of WC_Order (OrderRefunds don't have billing info or methods to get it)
+        if(!$order || !($order instanceof WC_Order)) {
+            return;
+        }
+
         $first_name = $order->get_billing_first_name();
         $last_name = $order->get_billing_last_name();
         $email = $order->get_billing_email();
@@ -692,6 +698,11 @@ if (!function_exists('contactsync_sync_contacts_batch')) {
         $count_synced = 0; // Initialize the count of synced contacts
 
         foreach ($orders as $order) {
+
+            if (!$order || !($order instanceof WC_Order)) {
+                continue; // Skip if it's not a normal order (e.g., OrderRefund object)
+            }
+
             $first_name = $order->get_billing_first_name();
             $last_name = $order->get_billing_last_name();
             $email = $order->get_billing_email();
@@ -813,6 +824,10 @@ if (!function_exists('contactsync_order_sync_column_content')) {
                 return; // Exit if the order cannot be fetched
             }
 
+            if (!$order || !($order instanceof WC_Order)) {
+                return; // Skip if it's not a normal order (e.g., OrderRefund object)
+            }
+
             $email = $order->get_billing_email();
             $phone = $order->get_billing_phone();
 
@@ -872,6 +887,12 @@ if (!function_exists('contactsync_order_sync_contact')) {
         $order = wc_get_order($order_id);
         if (!$order) {
             wp_send_json_error('Order not found');
+            return;
+        }
+
+        // Ensure order is an instance of WC_Order (OrderRefunds don't have billing info or methods to get it)
+        if (!($order instanceof WC_Order)) {
+            wp_send_json_error('Invalid order type');
             return;
         }
 
