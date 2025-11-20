@@ -97,11 +97,15 @@ if (!function_exists('contactsync_render_main_page')) {
             $nonce = wp_create_nonce('contactsync_load_more_nonce');
 
             if ($max_pages > 1) {
-                if (!isset($_POST['page']) || !isset($_POST['contactsync_load_more_nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['contactsync_load_more_nonce'])), 'contactsync_load_more_nonce')) {
-                    $current_page = intval($_POST['page']);
-                } else {
-                    $current_page = 1;
+
+                $current_page = 1;
+
+                if ( isset($_POST['page'], $_POST['contactsync_load_more_nonce'] ) ) {
+                    if( wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['contactsync_load_more_nonce'])), 'contactsync_load_more_nonce')) {
+                        $current_page = max( 1, intval( wp_unslash( $_POST['page'] ) ) );
+                    }
                 }
+
                 $offset = max(0, ($current_page - 1) * $records_per_page);
                 $contacts = $wpdb->get_results($wpdb->prepare("SELECT * FROM %i ORDER BY id DESC LIMIT %d, %d", $table_name, $offset, $records_per_page)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery 
             } else {
