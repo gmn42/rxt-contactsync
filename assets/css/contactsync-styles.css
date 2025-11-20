@@ -1,0 +1,172 @@
+/* CONTACTSYNC CSS  */
+.contactsync_main_container h1,
+.contactsync_settings_form h1,
+.contactsync_guide_container h1 {
+  font-size: 30px;
+  line-height: 1;
+  text-align: center;
+}
+.contactsync_settings_form {
+  max-width: 600px;
+  margin: 100px auto;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+  font-family: Arial, sans-serif;
+}
+.contactsync_settings_form_inner {
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+}
+.contactsync_form_group {
+  margin-bottom: 20px;
+}
+.contactsync_form_group label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+.contactsync_form_group input[type="text"],
+.contactsync_form_group input[type="password"] {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+.contactsync_form_group input[type="submit"] {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 5px;
+  background-color: #007bff;
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+  position: relative;
+}
+
+.contactsync_sync_button,
+.contactsync_load_more_button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 5px;
+  background-color: #007bff;
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+  gap: 12px;
+}
+.contactsync_load_more_button {
+  margin: 30px auto;
+}
+.contactsync_sync_button[disabled] {
+  background-color: #0056b3;
+  cursor: not-allowed;
+}
+.contactsync_form_group input[type="submit"]:hover,
+.contactsync_sync_button:hover {
+  background-color: #0056b3;
+}
+.contactsync_main_container {
+  max-width: 1080px;
+  margin: 50px auto;
+  padding: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  background-color: #fff;
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+.contactsync_form_group.buttons {
+  display: flex;
+  justify-content: space-between;
+}
+.contactsync_form_group input[name="disconnect"]:hover {
+  background-color: #bc2828;
+}
+.contactsync_main_container .contactsync_error {
+  color: red;
+  font-size: 18px;
+  margin: 50px 0;
+}
+.contactsync_contacts_table {
+  width: 100%;
+  border-collapse: collapse;
+  top: 20px;
+}
+.contactsync_contacts_table th,
+.contactsync_contacts_table td {
+  padding: 12px;
+  border: 1px solid #ddd;
+  text-align: left;
+}
+.contactsync_contacts_table th {
+  background-color: #f4f4f4;
+}
+
+.contactsync_btn_ring {
+  display: none;
+}
+.contactsync_btn_ring:after {
+  content: "";
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  border-color: #fff transparent #fff transparent;
+  animation: ring 1.2s linear infinite;
+}
+
+@keyframes ring {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.contactsync_guide_container {
+  max-width: 1080px;
+  margin: 50px auto;
+  padding: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  background-color: #fff;
+  font-size: 16px;
+  font-family: Arial, sans-serif;
+}
+.contactsync_troubleshoot {
+  margin-top: 50px;
+}
+.contactsync_guide_container h2 {
+  text-align: center;
+  line-height: 1;
+}
+.contactsync_guide_heading {
+  border: 1px solid #00000036;
+  border-radius: 5px;
+}
+.contactsync_guide_container p {
+  font-size: 16px;
+}
+.contactsync_guide_steps h3 {
+  font-size: 20px;
+}
+.contactsync_video_heading {
+  margin-top: 50px;
+}
+.contactsync_setup_video_iframe {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 8;
+  max-width: 90%;
+  margin: 0 auto;
+}
